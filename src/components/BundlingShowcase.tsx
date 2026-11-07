@@ -8,7 +8,7 @@ interface BundlingShowcaseProps {
 
 export const BundlingShowcase: React.FC<BundlingShowcaseProps> = ({ onAddBundle }) => {
   const [showCustomBuilder, setShowCustomBuilder] = useState(false);
-  const [selectedCustomIds, setSelectedCustomIds] = useState<number[]>([11, 2, 6]);
+  const [selectedCustomIds, setSelectedCustomIds] = useState<number[]>([28, 2, 6]);
 
   const toggleCustomId = (id: number) => {
     setSelectedCustomIds((prev) =>

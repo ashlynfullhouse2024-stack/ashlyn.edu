@@ -197,6 +197,20 @@ export const INITIAL_PRODUCTS: Product[] = [
     curriculum: "Bahasa Inggris",
     inStock: true,
     accessLink: "https://canva.link/9nf0tfv0zqvh4uf"
+  },
+  {
+    id: 28,
+    name: "RPLumi - Rekognisi Pembelajaran Lampau (Berkas PPG)",
+    category: "Aplikasi & Administrasi",
+    price: 55000,
+    originalPrice: 99000,
+    rating: 5.0,
+    reviews: 120,
+    image: "/assets/aistudio/rplumi-berkas-ppg.svg",
+    description: "Bantu susun berkas Rekognisi Pembelajaran Lampau (RPL) yang digunakan untuk salah satu berkas administrasi PPG dengan cepat dan rapi.",
+    badge: "Berkas PPG ✨",
+    curriculum: "PPG & Administrasi Guru",
+    inStock: true
   }
 ];
 
@@ -242,20 +256,20 @@ export const RECOMMENDED_BUNDLES: {
 }[] = [
   {
     id: 'bundle-rplumi-edusuite-lkpd',
-    title: 'Paket Bundling Baru: RPP Lumi + EduSuite + LKPD',
+    title: 'Paket Bundling Baru: RPLumi + EduSuite + LKPD',
     tag: 'Bundling Baru ✨ Hemat Rp 50rb',
-    description: 'RPP Lumi (Prompt Generator RPP All-In) + EduSuite (Aplikasi Pembuat RPP Guru) + Prompt LKPD Sekali Beli',
-    productIds: [11, 2, 6],
+    description: 'RPLumi (Rekognisi Pembelajaran Lampau - Berkas PPG) + EduSuite (Aplikasi Pembuat RPP Guru) + Prompt LKPD Sekali Beli',
+    productIds: [28, 2, 6],
     itemsIncluded: [
-      'RPP Lumi — Prompt Generator RPP All-In (Semua Jenjang)',
+      'RPLumi — Rekognisi Pembelajaran Lampau (Berkas PPG)',
       'EduSuite AI — Aplikasi Pembuat RPP Guru',
       'LKPD AI — Prompt LKPD sekali beli untuk selamanya'
     ],
-    highlightBadge: 'Kombo Lengkap Penyusunan RPP & LKPD Semua Jenjang',
+    highlightBadge: 'Solusi Lengkap Berkas RPL PPG + RPP + LKPD',
     normalPrice: 199000,
     bundlePrice: 149000,
     savingAmount: 50000,
-    emoji: '🌸'
+    emoji: '🎓'
   },
   {
     id: 'bundle-pkkm-edusuite',

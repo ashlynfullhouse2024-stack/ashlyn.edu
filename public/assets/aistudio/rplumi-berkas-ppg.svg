@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7ED" />
+      <stop offset="50%" stop-color="#FCE7F3" />
+      <stop offset="100%" stop-color="#EDE9FE" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D9574F" />
+      <stop offset="100%" stop-color="#B91C1C" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4D5E3C" />
+      <stop offset="100%" stop-color="#8FA477" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#3b3533" flood-opacity="0.14" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="800" fill="url(#bgGrad)" />
+  <circle cx="700" cy="110" r="140" fill="#F9A8D4" opacity="0.22" />
+  <circle cx="100" cy="690" r="160" fill="#8FA477" opacity="0.18" />
+
+  <!-- Top Pill Badge -->
+  <rect x="180" y="56" width="440" height="50" rx="25" fill="url(#accentGrad)" filter="url(#shadow)" />
+  <text x="400" y="88" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF" letter-spacing="1.5">
+    SOLUSI BERKAS PPG GURU ✨
+  </text>
+
+  <!-- Main Title Banner -->
+  <rect x="85" y="130" width="630" height="190" rx="34" fill="url(#cardGrad)" filter="url(#shadow)" />
+  <text x="400" y="225" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="88" font-weight="900" fill="#FFFFFF" letter-spacing="2">
+    RPLumi
+  </text>
+  <text x="400" y="282" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="27" font-weight="700" fill="#FDE68A">
+    Rekognisi Pembelajaran Lampau (RPL)
+  </text>
+
+  <!-- Document / App Preview Card -->
+  <rect x="105" y="355" width="590" height="310" rx="28" fill="#FFFFFF" stroke="#E9899F" stroke-width="4" filter="url(#shadow)" />
+  <rect x="105" y="355" width="590" height="54" rx="26" fill="#FAF2E6" />
+  <circle cx="140" cy="382" r="8" fill="#D9574F" />
+  <circle cx="164" cy="382" r="8" fill="#EFC653" />
+  <circle cx="188" cy="382" r="8" fill="#8FA477" />
+  <text x="400" y="388" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="800" fill="#57534E">
+    BERKAS ADMINISTRASI &amp; PORTOFOLIO PPG
+  </text>
+
+  <!-- Feature Checklist Inside Card -->
+  <g transform="translate(145, 435)" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" fill="#292524">
+    <rect x="0" y="0" width="38" height="38" rx="10" fill="#DCFCE7" />
+    <text x="19" y="27" text-anchor="middle" font-size="24" fill="#15803D">✓</text>
+    <text x="54" y="27">Susun Berkas RPL PPG Lebih Cepat &amp; Rapi</text>
+
+    <rect x="0" y="60" width="38" height="38" rx="10" fill="#DCFCE7" />
+    <text x="19" y="87" text-anchor="middle" font-size="24" fill="#15803D">✓</text>
+    <text x="54" y="87">Sesuai Format Penilaian Portofolio Guru</text>
+
+    <rect x="0" y="120" width="38" height="38" rx="10" fill="#DCFCE7" />
+    <text x="19" y="147" text-anchor="middle" font-size="24" fill="#15803D">✓</text>
+    <text x="54" y="147">Praktis, Siap Pakai &amp; Mudah Disesuaikan</text>
+  </g>
+
+  <!-- Bottom Footer Tag -->
+  <rect x="170" y="696" width="460" height="52" rx="26" fill="#3B3533" />
+  <text x="400" y="729" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="#FDE68A">
+    🌸 ASHLYN EDU • ADMINISTRASI PPG 🌸
+  </text>
+</svg>

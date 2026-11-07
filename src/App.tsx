@@ -47,14 +47,15 @@ import { WhatsAppSimulatorModal } from './components/WhatsAppSimulatorModal';
 import { Footer } from './components/Footer';
 
 export default function App() {
-  // Products state with localStorage persistence (merging latest accessLink from INITIAL_PRODUCTS)
+  // Products state with localStorage persistence (merging latest accessLink and new INITIAL_PRODUCTS)
   const [products, setProducts] = useState<Product[]>(() => {
     const initialMap = new Map(INITIAL_PRODUCTS.map((p) => [p.id, p]));
     const saved = localStorage.getItem('ashlyn_edu_products_v5_14_curated');
     if (saved) {
       try {
         const parsed = JSON.parse(saved) as Product[];
-        return parsed.map((p) => {
+        const existingIds = new Set(parsed.map((p) => p.id));
+        const merged = parsed.map((p) => {
           const init = initialMap.get(p.id);
           return {
             ...p,
@@ -62,6 +63,11 @@ export default function App() {
             accessLink: p.accessLink || init?.accessLink
           };
         });
+        const newlyAdded = INITIAL_PRODUCTS.filter((p) => !existingIds.has(p.id)).map((p) => ({
+          ...p,
+          image: fixImg(p.image)
+        }));
+        return [...merged, ...newlyAdded];
       } catch (e) {
         return INITIAL_PRODUCTS.map((p) => ({ ...p, image: fixImg(p.image) }));
       }
