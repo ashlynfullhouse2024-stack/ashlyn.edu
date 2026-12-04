@@ -106,4 +106,7 @@ export interface StoreSettings {
   greetingTemplate: string;
   footerTemplate: string;
   includeBankInWa: boolean;
+  qrisImage?: string;
+  qrisMerchantName?: string;
+  qrisNmid?: string;
 }

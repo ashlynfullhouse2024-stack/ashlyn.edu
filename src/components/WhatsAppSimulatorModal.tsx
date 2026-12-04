@@ -10,7 +10,9 @@ import {
   Trash2, 
   Sparkles,
   ChevronDown,
-  ChevronUp
+  ChevronUp,
+  QrCode,
+  Upload
 } from 'lucide-react';
 import { StoreSettings, BankAccount } from '../types';
 import { cleanWaPhone, generateWaOrderText } from '../data/initialProducts';
@@ -105,6 +107,19 @@ export const WhatsAppSimulatorModal: React.FC<WhatsAppSimulatorModalProps> = ({
     setCurrentSettings({ ...currentSettings, bankAccounts: updated });
   };
 
+  const handleUploadQris = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setCurrentSettings((prev) => ({ ...prev, qrisImage: reader.result as string }));
+      }
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  };
+
   return (
     <div className="fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
       {/* Backdrop */}
@@ -150,7 +165,7 @@ export const WhatsAppSimulatorModal: React.FC<WhatsAppSimulatorModalProps> = ({
               onChange={(e) =>
                 setCurrentSettings({ ...currentSettings, whatsappNumber: e.target.value })
               }
-              placeholder="Contoh: 087895131563"
+              placeholder="Contoh: 0881012516667"
               className="w-full bg-[#F8EBD8]/30 focus:bg-white border-2 border-[#E9899F]/40 focus:border-[#D9574F] rounded-xl px-3 py-2 text-stone-800 outline-none font-mono text-sm"
             />
             <div className="flex items-center justify-between text-[11px] text-stone-500 pt-0.5">
@@ -159,6 +174,81 @@ export const WhatsAppSimulatorModal: React.FC<WhatsAppSimulatorModalProps> = ({
                 wa.me/{cleanedTargetPhone}
               </span>
             </div>
+          </div>
+
+          {/* 1b. QRIS Upload Section */}
+          <div className="bg-white rounded-2xl p-4 border-2 border-[#E9899F]/40 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <label className="font-bold text-stone-800 flex items-center gap-1.5 text-xs">
+                <QrCode className="w-4 h-4 text-[#D9574F]" />
+                <span>QRIS Resmi Toko (AshlynEdu, Service)</span>
+              </label>
+              <label className="cursor-pointer text-[11px] bg-[#D9574F] hover:bg-[#c34c44] text-white px-2.5 py-1 rounded-lg font-bold flex items-center gap-1 shadow-xs">
+                <Upload className="w-3 h-3" />
+                <span>{currentSettings.qrisImage ? 'Ganti Gambar QRIS' : 'Upload Gambar QRIS'}</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleUploadQris}
+                  className="hidden"
+                />
+              </label>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <span className="block text-[10px] font-bold text-stone-500 mb-1">Nama Merchant QRIS</span>
+                <input
+                  type="text"
+                  value={currentSettings.qrisMerchantName || ''}
+                  onChange={(e) =>
+                    setCurrentSettings({ ...currentSettings, qrisMerchantName: e.target.value })
+                  }
+                  placeholder="AshlynEdu, Service"
+                  className="w-full bg-[#F8EBD8]/30 border border-stone-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-stone-800"
+                />
+              </div>
+              <div>
+                <span className="block text-[10px] font-bold text-stone-500 mb-1">NMID QRIS</span>
+                <input
+                  type="text"
+                  value={currentSettings.qrisNmid || ''}
+                  onChange={(e) =>
+                    setCurrentSettings({ ...currentSettings, qrisNmid: e.target.value })
+                  }
+                  placeholder="ID1026650822343"
+                  className="w-full bg-[#F8EBD8]/30 border border-stone-200 rounded-lg px-2.5 py-1.5 text-xs font-mono text-stone-800"
+                />
+              </div>
+            </div>
+
+            {currentSettings.qrisImage ? (
+              <div className="flex items-center gap-3 bg-[#FAF2E6] border border-[#E9899F]/30 rounded-xl p-2.5">
+                <img
+                  src={currentSettings.qrisImage}
+                  alt="Preview QRIS AshlynEdu"
+                  className="w-20 h-24 object-contain bg-white rounded-lg border border-stone-200 p-1 shrink-0"
+                />
+                <div className="flex-1 space-y-1 text-[11px]">
+                  <p className="font-bold text-emerald-700">✓ Gambar QRIS siap ditampilkan ke pelanggan saat checkout!</p>
+                  <p className="text-stone-500">
+                    Saat pelanggan memilih metode <strong>QRIS</strong>, gambar ini akan langsung muncul untuk di-scan atau diunduh.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setCurrentSettings({ ...currentSettings, qrisImage: '' })}
+                    className="cursor-pointer text-[11px] font-bold text-red-600 hover:underline inline-flex items-center gap-1"
+                  >
+                    <Trash2 className="w-3 h-3" />
+                    <span>Hapus Gambar QRIS</span>
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <p className="text-[11px] text-stone-500 bg-[#FAF2E6]/70 border border-dashed border-[#E9899F]/50 rounded-xl p-2.5">
+                Klik <strong>"Upload Gambar QRIS"</strong> di atas untuk memasang file JPEG QRIS resmi (<strong>AshlynEdu, Service • NMID: ID1026650822343</strong>) agar pelanggan dapat langsung scan saat checkout.
+              </p>
+            )}
           </div>
 
           {/* 2. Bank Accounts Section */}

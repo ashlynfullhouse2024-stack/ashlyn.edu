@@ -57,6 +57,9 @@ export default function App() {
         const existingIds = new Set(parsed.map((p) => p.id));
         const merged = parsed.map((p) => {
           const init = initialMap.get(p.id);
+          if (p.id === 29 && init && p.price === 49000) {
+            return { ...init, image: fixImg(init.image) };
+          }
           return {
             ...p,
             image: fixImg(p.image),
@@ -118,16 +121,20 @@ export default function App() {
   const [invoiceOrder, setInvoiceOrder] = useState<CompletedOrder | null>(null);
   const [isWaSimulatorOpen, setIsWaSimulatorOpen] = useState(false);
 
-  // Store Settings (WhatsApp number, bank accounts, template)
+  // Store Settings (WhatsApp number, bank accounts, QRIS, template)
   const [storeSettings, setStoreSettings] = useState<StoreSettings>(() => {
-    const saved = localStorage.getItem('ashlyn_edu_store_settings_v5');
+    const saved = localStorage.getItem('ashlyn_edu_store_settings_v6');
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
-        if (!parsed.whatsappNumber || parsed.whatsappNumber === '081234567890') {
-          parsed.whatsappNumber = '087895131563';
+        if (
+          !parsed.whatsappNumber ||
+          parsed.whatsappNumber === '081234567890' ||
+          parsed.whatsappNumber === '087895131563'
+        ) {
+          parsed.whatsappNumber = '0881012516667';
         }
-        return parsed;
+        return { ...DEFAULT_STORE_SETTINGS, ...parsed };
       } catch (e) {
         return DEFAULT_STORE_SETTINGS;
       }
@@ -840,8 +847,8 @@ export default function App() {
         settings={storeSettings}
         onSaveSettings={(newSettings) => {
           setStoreSettings(newSettings);
-          localStorage.setItem('ashlyn_edu_store_settings_v5', JSON.stringify(newSettings));
-          showToast('🌸 Pengaturan WhatsApp & Bank berhasil disimpan!');
+          localStorage.setItem('ashlyn_edu_store_settings_v6', JSON.stringify(newSettings));
+          showToast('🌸 Pengaturan WhatsApp, Bank & QRIS berhasil disimpan!');
         }}
       />
     </div>

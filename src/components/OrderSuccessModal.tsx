@@ -8,10 +8,12 @@ import {
   Copy, 
   Check, 
   ExternalLink, 
-  X
+  X,
+  QrCode,
+  Download
 } from 'lucide-react';
 import { CompletedOrder, StoreSettings } from '../types';
-import { formatRupiah, generateWaOrderText, cleanWaPhone, DEFAULT_STORE_SETTINGS } from '../data/initialProducts';
+import { formatRupiah, generateWaOrderText, cleanWaPhone, DEFAULT_STORE_SETTINGS, formatPaymentMethodName } from '../data/initialProducts';
 
 interface OrderSuccessModalProps {
   order: CompletedOrder | null;
@@ -105,6 +107,34 @@ export const OrderSuccessModal: React.FC<OrderSuccessModalProps> = ({
           </span>
           <ExternalLink className="w-3.5 h-3.5" />
         </a>
+
+        {/* QRIS Scan Card if customer selected QRIS */}
+        {!order.isQuestionOnly &&
+          formatPaymentMethodName(order.customer.paymentMethod) === 'QRIS' &&
+          settings.qrisImage && (
+            <div className="bg-[#FAF2E6] border-2 border-[#E9899F]/40 rounded-2xl p-3.5 space-y-2 text-center">
+              <div className="flex items-center justify-center gap-1.5 text-xs font-bold text-[#D9574F]">
+                <QrCode className="w-4 h-4" />
+                <span>Scan QRIS • {settings.qrisMerchantName || 'AshlynEdu, Service'}</span>
+              </div>
+              <p className="text-[10px] font-mono text-stone-500">
+                NMID: {settings.qrisNmid || 'ID1026650822343'}
+              </p>
+              <img
+                src={settings.qrisImage}
+                alt="QRIS AshlynEdu, Service"
+                className="w-52 max-w-full mx-auto rounded-xl border border-stone-200 bg-white p-1.5 shadow-xs"
+              />
+              <a
+                href={settings.qrisImage}
+                download="QRIS-AshlynEdu-Service.jpg"
+                className="inline-flex items-center gap-1 text-[11px] font-bold text-[#D9574F] bg-white px-3 py-1 rounded-lg border border-[#E9899F]/40 hover:bg-[#F8EBD8]/50"
+              >
+                <Download className="w-3 h-3" />
+                <span>Simpan Gambar QRIS</span>
+              </a>
+            </div>
+          )}
 
         {/* PKKM Reserved License Notice (Credentials hidden until Admin confirms payment) */}
         {order.assignedLicense && !order.isQuestionOnly && (

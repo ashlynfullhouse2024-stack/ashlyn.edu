@@ -16,7 +16,8 @@ const PRODUCT_ACCESS_LINKS: Record<number, string> = {
   13: 'https://canva.link/3lyazu7potpxw37',
   14: 'https://canva.link/bbh1dzhoaydc8me',
   16: 'https://cover-sosmed.pages.dev/',
-  27: 'https://canva.link/9nf0tfv0zqvh4uf'
+  27: 'https://canva.link/9nf0tfv0zqvh4uf',
+  29: 'https://threads-affiliate.ai.studio/'
 };
 
 INITIAL_PRODUCTS.forEach((product) => {

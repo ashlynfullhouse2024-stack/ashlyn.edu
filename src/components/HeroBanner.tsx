@@ -11,14 +11,14 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({ onExploreCatalog }) => {
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] bg-white text-[#D9574F] font-bold px-2.5 py-0.5 rounded-full border border-[#D9574F]/20">
             <span>🌷</span>
-            <span>Produk Digital Siap Akses • Format Order Simpel</span>
+            <span>Produk Digital Guru • Edukasi &amp; Peluang Penghasilan</span>
           </span>
         </div>
         <h2 className="font-brand text-lg sm:text-xl md:text-2xl text-[#D9574F] font-bold leading-tight">
-          Modul Ajar & Media Belajar Kreatif! 🌸
+          Perangkat Ajar &amp; Peluang Penghasilan Guru! 🌸
         </h2>
         <p className="text-[11px] sm:text-xs text-stone-600 leading-relaxed">
-          Pilih modul atau perlengkapan kelas yang kamu butuhkan, lalu pesan langsung via WhatsApp admin secara otomatis.
+          Tidak hanya perangkat pembelajaran &amp; administrasi sekolah, Ashlyn Edu juga menyediakan aplikasi AI bagi guru yang ingin mencoba tambahan penghasilan lewat share link affiliate di Threads.
         </p>
       </div>
 

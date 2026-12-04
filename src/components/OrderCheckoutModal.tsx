@@ -9,7 +9,9 @@ import {
   CreditCard, 
   ArrowLeft,
   Sparkles,
-  HelpCircle
+  HelpCircle,
+  QrCode,
+  Download
 } from 'lucide-react';
 import { CartItem, OrderCustomerInfo, StoreSettings } from '../types';
 import { formatRupiah, calculateBundlingDiscount, DEFAULT_STORE_SETTINGS, formatPaymentMethodName } from '../data/initialProducts';
@@ -37,7 +39,7 @@ export const OrderCheckoutModal: React.FC<OrderCheckoutModalProps> = ({
   const bankOptions =
     settings.bankAccounts && settings.bankAccounts.length > 0
       ? settings.bankAccounts.map((b) => formatPaymentMethodName(b.bankName)).filter(Boolean)
-      : ['BCA', 'Mandiri', 'Dana/E-Wallet'];
+      : ['QRIS', 'BCA', 'Mandiri', 'Dana/E-Wallet'];
 
   const [checkoutMode, setCheckoutMode] = useState<'order' | 'inquiry'>('order');
   const [formData, setFormData] = useState({
@@ -232,6 +234,39 @@ export const OrderCheckoutModal: React.FC<OrderCheckoutModalProps> = ({
                     </option>
                   ))}
                 </select>
+
+                {formatPaymentMethodName(formData.paymentMethod) === 'QRIS' && (
+                  <div className="mt-2.5 bg-[#FAF2E6] border-2 border-[#E9899F]/40 rounded-2xl p-3 space-y-2 text-center">
+                    <div className="flex items-center justify-center gap-1.5 text-xs font-bold text-[#D9574F]">
+                      <QrCode className="w-4 h-4" />
+                      <span>QRIS • {settings.qrisMerchantName || 'AshlynEdu, Service'}</span>
+                    </div>
+                    <p className="text-[10px] font-mono text-stone-500">
+                      NMID: {settings.qrisNmid || 'ID1026650822343'} • Satu QRIS Untuk Semua
+                    </p>
+                    {settings.qrisImage ? (
+                      <div className="space-y-2">
+                        <img
+                          src={settings.qrisImage}
+                          alt="QRIS AshlynEdu, Service"
+                          className="w-48 max-w-full mx-auto rounded-xl border border-stone-200 bg-white p-1.5 shadow-2xs"
+                        />
+                        <a
+                          href={settings.qrisImage}
+                          download="QRIS-AshlynEdu-Service.jpg"
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#D9574F] bg-white px-3 py-1 rounded-lg border border-[#E9899F]/40 hover:bg-[#F8EBD8]/50"
+                        >
+                          <Download className="w-3 h-3" />
+                          <span>Simpan Gambar QRIS</span>
+                        </a>
+                      </div>
+                    ) : (
+                      <p className="text-[11px] text-stone-600 bg-white/80 rounded-xl p-2 border border-[#E9899F]/20">
+                        Klik tombol konfirmasi di bawah — QRIS resmi <strong>AshlynEdu, Service</strong> akan langsung dikirimkan via WhatsApp Admin.
+                      </p>
+                    )}
+                  </div>
+                )}
               </div>
 
               <div>

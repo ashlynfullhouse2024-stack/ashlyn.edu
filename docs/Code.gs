@@ -39,7 +39,8 @@ const PRODUCT_ACCESS_LINKS = {
   "prompt generator rpp all-in (semua jenjang)": "https://rpp-newgen.pages.dev/",
   "prompt generator rpp all-in": "https://rpp-newgen.pages.dev/",
   "prompt ai rpp kbc+pm (smp only)": "https://rpp-pmkbc.pages.dev/",
-  "prompt ai rpp kbc+pm": "https://rpp-pmkbc.pages.dev/"
+  "prompt ai rpp kbc+pm": "https://rpp-pmkbc.pages.dev/",
+  "threads affiliate ai": "https://threads-affiliate.ai.studio/"
 };
 
 function doPost(e) {

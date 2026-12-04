@@ -211,6 +211,21 @@ export const INITIAL_PRODUCTS: Product[] = [
     badge: "Berkas PPG ✨",
     curriculum: "PPG & Administrasi Guru",
     inStock: true
+  },
+  {
+    id: 29,
+    name: "Threads Affiliate AI",
+    category: "Prompt AI Edukasi",
+    price: 35000,
+    originalPrice: 99000,
+    rating: 5.0,
+    reviews: 185,
+    image: "/assets/aistudio/threads-affiliate-ai.svg",
+    description: "Khusus untuk guru yang ingin mencoba tambahan penghasilan melalui share link affiliate di Threads — bantu susun hook, utas, & soft-selling otomatis. Harga spesial 50 pembeli pertama!",
+    badge: "50 Pembeli Pertama • 35rb",
+    curriculum: "Tambahan Penghasilan Guru",
+    inStock: true,
+    accessLink: "https://threads-affiliate.ai.studio/"
   }
 ];
 
@@ -228,17 +243,21 @@ export function formatRupiah(amount: number): string {
 }
 
 export const DEFAULT_STORE_SETTINGS = {
-  whatsappNumber: '087895131563',
+  whatsappNumber: '0881012516667',
   storeName: 'Ashlyn Edu',
   instagramHandle: 'ashlyn.edu',
   bankAccounts: [
+    { bankName: 'QRIS', accountNumber: 'ID1026650822343', accountHolder: 'AshlynEdu, Service' },
     { bankName: 'BCA', accountNumber: '4970394007', accountHolder: 'Anis Purwaningsih' },
     { bankName: 'Mandiri', accountNumber: '1330025579962', accountHolder: 'Anis Purwaningsih' },
     { bankName: 'Dana/E-Wallet', accountNumber: '082213283648', accountHolder: 'Anis Purwaningsih' }
   ],
   greetingTemplate: 'Halo Admin Ashlyn Edu (ashlyn.edu) 🌸\nSaya ingin memesan perlengkapan kelas & modul berikut:',
   footerTemplate: 'Mohon dibantu konfirmasi pesanan dan proses pengirimannya ya kak. Terima kasih banyak! 🌸',
-  includeBankInWa: false
+  includeBankInWa: false,
+  qrisImage: '',
+  qrisMerchantName: 'AshlynEdu, Service',
+  qrisNmid: 'ID1026650822343'
 };
 
 export const RECOMMENDED_BUNDLES: {
@@ -442,12 +461,13 @@ export function cleanWaPhone(phone: string): string {
   } else if (cleaned.startsWith('8')) {
     cleaned = '62' + cleaned;
   }
-  return cleaned || '6287895131563';
+  return cleaned || '62881012516667';
 }
 
 export function formatPaymentMethodName(rawMethod: string): string {
   const trimmed = (rawMethod || '').trim();
-  if (!trimmed) return 'BCA';
+  if (!trimmed) return 'QRIS';
+  if (trimmed.toUpperCase().startsWith('QRIS')) return 'QRIS';
   // Strip any trailing account numbers or account holder in parentheses (e.g. "BCA 4970394007 (Anis Purwaningsih)" -> "BCA")
   const cleaned = trimmed
     .replace(/\s+\d[\d\s\-]*(\([^)]*\))?$/g, '')
