@@ -196,7 +196,7 @@ export const OrderCheckoutModal: React.FC<OrderCheckoutModalProps> = ({
               required
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              placeholder="Contoh: Anis"
+              placeholder="Contoh: Ibu Siti"
               className="w-full bg-[#F8EBD8]/30 focus:bg-white border-2 border-[#E9899F]/30 focus:border-[#D9574F] rounded-xl px-3 py-2 text-stone-800 outline-none transition"
             />
           </div>
@@ -211,7 +211,7 @@ export const OrderCheckoutModal: React.FC<OrderCheckoutModalProps> = ({
               required
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-              placeholder="Contoh: 082213283648"
+              placeholder="Contoh: 081234567890"
               className="w-full bg-[#F8EBD8]/30 focus:bg-white border-2 border-[#E9899F]/30 focus:border-[#D9574F] rounded-xl px-3 py-2 text-stone-800 outline-none transition font-mono"
             />
           </div>
