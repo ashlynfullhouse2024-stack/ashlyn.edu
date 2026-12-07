@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { Product, CartItem, ProductCategory, OrderCustomerInfo, CompletedOrder, StoreSettings, OrderStatus } from './types';
 import { hasAdminSession, clearAdminSession } from './lib/adminAuth';
-import { sendOrderToGoogleSheets } from './lib/googleSheets';
+import { sendOrderToGoogleSheets, updateOrderStatusInGoogleSheets } from './lib/googleSheets';
 import {
   auth,
   onAuthStateChanged,
@@ -193,7 +193,7 @@ export default function App() {
     setToastMessage(msg);
     setTimeout(() => {
       setToastMessage(null);
-    }, 2000);
+    }, 3000);
   };
 
   // Sync products to localStorage
@@ -432,6 +432,107 @@ export default function App() {
     } else {
       showToast('Nomor WhatsApp toko belum diisi di Pengaturan.');
     }
+  };
+
+  const handleChangeOrderStatus = (id: string, status: OrderStatus) => {
+    const existing = orders.find((o) => o.orderId === id);
+    if (!existing) return;
+    const updated: CompletedOrder = { ...existing, status };
+    setOrders((prev) => prev.map((o) => (o.orderId === id ? updated : o)));
+    if (firebaseUser && isFirebaseAdminUser(firebaseUser)) {
+      updateOrderInFirestore(updated).catch(() => {});
+    }
+    if (!updated.isQuestionOnly) {
+      updateOrderStatusInGoogleSheets(updated, products);
+    }
+    showToast(
+      status === 'Lunas'
+        ? `✅ Pesanan #${id} ditandai Lunas & disinkronkan!`
+        : `Status pesanan #${id} diubah ke ${status}.`
+    );
+  };
+
+  const handleUpdateOrder = (updatedOrder: CompletedOrder) => {
+    setOrders((prev) => {
+      const exists = prev.some((o) => o.orderId === updatedOrder.orderId);
+      return exists
+        ? prev.map((o) => (o.orderId === updatedOrder.orderId ? updatedOrder : o))
+        : [updatedOrder, ...prev];
+    });
+    if (firebaseUser && isFirebaseAdminUser(firebaseUser)) {
+      updateOrderInFirestore(updatedOrder).catch(() => {});
+    }
+    if (!updatedOrder.isQuestionOnly) {
+      updateOrderStatusInGoogleSheets(updatedOrder, products);
+    }
+    if (updatedOrder.status === 'Lunas') {
+      showToast(`✅ Pesanan #${updatedOrder.orderId} LUNAS & dikirim ke Google Sheets!`);
+    }
+  };
+
+  const handleCreateManualOrder = (newOrder: CompletedOrder) => {
+    setOrders((prev) => [newOrder, ...prev]);
+    if (firebaseUser && isFirebaseAdminUser(firebaseUser)) {
+      saveOrderToFirestore(newOrder).catch(() => {});
+    }
+    if (!newOrder.isQuestionOnly) {
+      if (newOrder.status === 'Lunas' || newOrder.status === 'Selesai') {
+        updateOrderStatusInGoogleSheets(newOrder, products);
+      } else {
+        sendOrderToGoogleSheets(generateWaOrderText(newOrder, storeSettings));
+      }
+    }
+    showToast(
+      newOrder.status === 'Lunas'
+        ? `✅ Pesanan #${newOrder.orderId} dicatat LUNAS & disinkronkan!`
+        : `📝 Pesanan #${newOrder.orderId} berhasil dicatat!`
+    );
+  };
+
+  const handleMergeSheetOrders = (
+    sheetOrders: CompletedOrder[]
+  ): { added: number; updated: number } => {
+    const existingById = new Map(orders.map((o) => [o.orderId, o]));
+    let added = 0;
+    let updated = 0;
+
+    sheetOrders.forEach((so) => {
+      const existing = existingById.get(so.orderId);
+      if (!existing) {
+        added++;
+      } else if (
+        existing.status === 'Menunggu Konfirmasi' &&
+        (so.status === 'Lunas' || so.status === 'Selesai')
+      ) {
+        updated++;
+      }
+    });
+
+    setOrders((prev) => {
+      const byId = new Map<string, CompletedOrder>();
+      prev.forEach((o) => byId.set(o.orderId, o));
+      sheetOrders.forEach((so) => {
+        const existing = byId.get(so.orderId);
+        if (existing) {
+          if (
+            existing.status === 'Menunggu Konfirmasi' &&
+            (so.status === 'Lunas' || so.status === 'Selesai')
+          ) {
+            byId.set(so.orderId, { ...existing, status: so.status });
+          }
+        } else {
+          byId.set(so.orderId, so);
+        }
+      });
+      return Array.from(byId.values()).sort(
+        (a, b) => (b.createdAt || 0) - (a.createdAt || 0)
+      );
+    });
+
+    if (added > 0 || updated > 0) {
+      showToast(`🔄 Sinkronisasi Sheets: ${added} baru, ${updated} diperbarui.`);
+    }
+    return { added, updated };
   };
 
   const cartDiscount = useMemo(() => calculateBundlingDiscount(cart), [cart]);
@@ -807,28 +908,10 @@ export default function App() {
         isOpen={isOrdersOpen}
         onClose={() => setIsOrdersOpen(false)}
         orders={orders}
-        onChangeStatus={(id, status: OrderStatus) => {
-          setOrders((prev) =>
-            prev.map((o) => {
-              if (o.orderId === id) {
-                const updated = { ...o, status };
-                if (firebaseUser && isFirebaseAdminUser(firebaseUser)) {
-                  updateOrderInFirestore(updated).catch(() => {});
-                }
-                return updated;
-              }
-              return o;
-            })
-          );
-        }}
-        onUpdateOrder={(updatedOrder) => {
-          setOrders((prev) =>
-            prev.map((o) => (o.orderId === updatedOrder.orderId ? updatedOrder : o))
-          );
-          if (firebaseUser && isFirebaseAdminUser(firebaseUser)) {
-            updateOrderInFirestore(updatedOrder).catch(() => {});
-          }
-        }}
+        onChangeStatus={handleChangeOrderStatus}
+        onUpdateOrder={handleUpdateOrder}
+        onCreateOrder={handleCreateManualOrder}
+        onMergeSheetOrders={handleMergeSheetOrders}
         onDelete={(id) => {
           setOrders((prev) => prev.filter((o) => o.orderId !== id));
           if (firebaseUser && isFirebaseAdminUser(firebaseUser)) {

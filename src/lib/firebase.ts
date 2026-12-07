@@ -15,6 +15,7 @@ import {
   updateDoc,
   deleteDoc,
   onSnapshot,
+  getDoc,
   getDocFromServer,
   serverTimestamp,
   query,
@@ -117,14 +118,19 @@ export type { User };
 
 function serializeOrderForCreate(order: CompletedOrder, ownerId: string, isAdmin: boolean) {
   const hasPkkm = !order.isQuestionOnly && order.items.some((i) => isPkkmItem(i));
+  const rawPhone = (order.customer.phone || '').trim();
+  const safePhone = rawPhone.length >= 5 ? rawPhone.slice(0, 32) : '00000';
   const payload: Record<string, unknown> = {
     orderId: order.orderId,
     ownerId,
-    date: order.date,
-    customerName: order.customer.name.slice(0, 120),
-    customerPhone: order.customer.phone.slice(0, 32),
-    paymentMethod: order.customer.paymentMethod.slice(0, 120),
-    itemsJson: order.items.slice(0, 15).map((item) => `${item.id}:::${item.name}:::${item.qty}:::${item.price}`),
+    date: (order.date || 'Hari ini').slice(0, 64),
+    customerName: (order.customer.name || 'Pembeli').slice(0, 120),
+    customerPhone: safePhone,
+    paymentMethod: (order.customer.paymentMethod || 'QRIS').slice(0, 120),
+    itemsJson:
+      order.items.length > 0
+        ? order.items.slice(0, 15).map((item) => `${item.id}:::${item.name}:::${item.qty}:::${item.price}`)
+        : ['1:::Produk Digital:::1:::0'],
     totalAmount: order.totalAmount,
     status: isAdmin ? order.status : 'Menunggu Konfirmasi',
     isQuestionOnly: Boolean(order.isQuestionOnly),
@@ -254,6 +260,14 @@ export async function updateOrderInFirestore(order: CompletedOrder): Promise<voi
   if (!user || !isFirebaseAdminUser(user)) return;
   const path = `orders/${order.orderId}`;
   try {
+    const orderRef = doc(db, 'orders', order.orderId);
+    const snap = await getDoc(orderRef);
+    if (!snap.exists()) {
+      const payload = serializeOrderForCreate(order, user.uid, true);
+      await setDoc(orderRef, payload);
+      return;
+    }
+
     const updatePayload: Record<string, unknown> = {
       status: order.status,
       updatedAt: serverTimestamp()
@@ -265,7 +279,7 @@ export async function updateOrderInFirestore(order: CompletedOrder): Promise<voi
       updatePayload.licenseUsername = order.assignedLicense.username.slice(0, 64);
       updatePayload.licensePassword = order.assignedLicense.password.slice(0, 64);
     }
-    await updateDoc(doc(db, 'orders', order.orderId), updatePayload);
+    await updateDoc(orderRef, updatePayload);
   } catch (error) {
     handleFirestoreError(error, OperationType.UPDATE, path);
   }
